@@ -33,7 +33,7 @@ async function loadProducts() {
   try {
     const response = await fetch("/api/products");
     if (!response.ok) {
-      throw new Error('Failed to fetch products: ${response.status} ${response.statusText}');
+      throw new Error(`Failed to fetch products: ${response.status} ${response.statusText}`);
     }
     products = await response.json();
     renderProducts();
